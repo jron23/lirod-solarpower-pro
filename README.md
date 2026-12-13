@@ -1,3 +1,21 @@
+# QA Patch 2 — Document Preview Window Controls
+
+- Adds an **Open in new window** button to the shared generated-document preview toolbar. It opens a separate browser window containing the same preview document.
+- Adds a **Close window** button. It requests closure of the preview window; if Safari blocks scripted closure, it displays a message directing the user to close the tab using Safari controls.
+- Existing PDF/Save, Excel, Word and Print controls remain available.
+- Preview toolbar controls are hidden during printing.
+- Service-worker cache updated to `lirod-solarpro-v196` to refresh the app shell.
+- No production GitHub Pages files were changed by this QA package. This is a separate QA candidate; Phase 6 deployment remains unauthorized.
+
+### QA checks
+- Validate both inline JavaScript blocks and service worker syntax.
+- Static assertions verify both toolbar controls, both handlers, pop-up blocked handling, close fallback, and print-hidden toolbar behavior.
+- ZIP integrity checked after packaging.
+- Real iPhone Safari popup/close behavior still requires manual device confirmation. Browser settings may block pop-ups or scripted tab closure.
+- Existing saved-document previews and generated-document records are unchanged; the controls are added centrally through the shared preview writer.
+
+---
+
 # Build 0.11.74 — Employee Performance, Skills, Training & Certification Tracking
 
 - Adds performance review records linked to employee IDs from Employee & Workforce Management.
