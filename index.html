@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>LiRod SolarPro</title>
-<style>
+<style> 
 :root{--green:#102d25;--green2:#244b3b;--gold:#d6a52c;--bg:#f3f6f3;--ink:#17231d;--muted:#65736b;--line:#dce5de;--card:#fff;--danger:#a33b32}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
 header{background:var(--green);color:#fff;padding:18px 18px 20px;border-radius:0 0 22px 22px}
@@ -3677,7 +3677,7 @@ function renderSupplierPriceComparisons(){
 }
 function saveEquipment(){let n=$("eqName").value.trim(),p=val("eqPrice");if(!n||p<0||!Number.isFinite(p))return alert("Enter equipment name and valid cost.");data.equipment.push({name:n,category:$("eqCat").value,price:p,spec:$("eqSpec").value});persist();renderEquipment();alert("Equipment saved locally.")}
 // Online reference feed support. Feeds are user-configured JSON URLs; browser CORS permission is required.
-const onlineReferenceFeedCache={market:null,builds:null};
+var onlineReferenceFeedCache={market:null,builds:null};
 function onlineFeedSettings(){data.settings=data.settings||{};data.settings.onlineReferenceFeeds=data.settings.onlineReferenceFeeds||{};return data.settings.onlineReferenceFeeds;}
 function saveOnlineFeedConfig(kind){
  const isMarket=kind==="market",url=String($(isMarket?"onlineMarketFeedUrl":"onlineBuildFeedUrl")?.value||"").trim(),auto=String($(isMarket?"onlineMarketAutoCheck":"onlineBuildAutoCheck")?.value||"true")==="true";
