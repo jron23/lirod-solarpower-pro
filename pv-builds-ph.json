@@ -377,5 +377,49 @@
       "priceDate": "Not stated",
       "scope": "Preliminary BOM template only. No final string design, cable/protection ratings, structural assessment or price is implied. Engineer/qualified installer must verify all site-specific details before use."
     }
+  ],
+  "documentPolicy": {
+    "rule": "A manufacturer product page or download portal is not represented as a verified direct PDF unless the exact PDF has been confirmed.",
+    "verificationStatuses": [
+      "Manufacturer product page verified",
+      "Official manufacturer download portal; exact model PDF not independently verified",
+      "Official manufacturer website; exact model PDF not independently verified",
+      "Needs manufacturer confirmation"
+    ],
+    "appCompatibilityNote": "The current PV build feed importer maps BOM item fields to category, product, quantity, unit, price and notes. This top-level document registry is preserved in the JSON feed but may not be imported into equipment datasheet records by the current app version."
+  },
+  "manufacturerDatasheetReferences": [
+    {
+      "manufacturer": "Solis / Ginlong Technologies",
+      "model": "S6-EH1P6K-L-PLUS",
+      "datasheetUrl": "https://www.solisinverters.com/global/energy_storage_inverters19/S6-EH1P%283-10%29K-L-PLUS_gl.html",
+      "manualUrl": "https://www.solisinverters.com/global/energy_storage_inverters19/S6-EH1P%283-10%29K-L-PLUS_gl.html",
+      "verificationStatus": "Manufacturer product page verified; download datasheet and manual from page",
+      "documentType": "Manufacturer product/document page"
+    },
+    {
+      "manufacturer": "Jinko Solar",
+      "model": "JKM620N-66HL4M-BDV",
+      "datasheetUrl": "https://www.jinkosolar.com/en/site/download",
+      "manualUrl": "https://www.jinkosolar.com/en/site/download",
+      "verificationStatus": "Official manufacturer download portal; exact model PDF not independently verified",
+      "documentType": "Manufacturer download portal"
+    },
+    {
+      "manufacturer": "Trina Solar",
+      "model": "TSM-620NEG19RC.20",
+      "datasheetUrl": "https://www.trinasolar.com/en-glb/resources/downloads",
+      "manualUrl": "https://www.trinasolar.com/en-glb/resources/downloads",
+      "verificationStatus": "Official manufacturer download portal; exact model PDF not independently verified",
+      "documentType": "Manufacturer download portal"
+    },
+    {
+      "manufacturer": "Seraphim",
+      "model": "SRP-620-BTC-BG",
+      "datasheetUrl": "https://www.seraphim-energy.com/",
+      "manualUrl": "https://www.seraphim-energy.com/",
+      "verificationStatus": "Official manufacturer website; exact model PDF not independently verified",
+      "documentType": "Manufacturer website"
+    }
   ]
 }
