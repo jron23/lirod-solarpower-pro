@@ -1,0 +1,381 @@
+{
+  "catalogName": "LiRod SolarPro Philippine PV Build Reference Library",
+  "country": "Philippines",
+  "currency": "PHP",
+  "schemaVersion": "1.0",
+  "updatedAt": "2026-12-13",
+  "sourcePolicy": "Illustrative reference BOMs for preliminary quotation and planning only. Not supplier quotations or approved engineering designs. Verify site load, utility rules, roof structure, inverter MPPT limits, PV string Voc/Vmp/Isc, battery voltage/current/BMS compatibility, conductor sizing, protection coordination, grounding, permits and applicable Philippine electrical requirements before procurement or installation. Prices intentionally omitted because supplier prices and stock change.",
+  "builds": [
+    {
+      "id": "PH-3KW-HYBRID-001",
+      "name": "3kW Hybrid Solar System – Reference Build",
+      "size": 3,
+      "array": "Approx. 3.3 kWp; example 6 x 550W modules",
+      "type": "Hybrid; battery-ready architecture",
+      "items": [
+        {
+          "category": "PV Module",
+          "product": "550W N-type solar panel",
+          "quantity": 6,
+          "unit": "pcs",
+          "notes": "Confirm module model, dimensions and electrical datasheet."
+        },
+        {
+          "category": "Inverter",
+          "product": "3kW hybrid inverter, single-phase if site requires",
+          "quantity": 1,
+          "unit": "unit",
+          "notes": "Select exact model after load, grid and battery compatibility review."
+        },
+        {
+          "category": "Battery",
+          "product": "Compatible LiFePO4 battery bank",
+          "quantity": 1,
+          "unit": "set",
+          "notes": "Capacity and voltage to be sized from backup loads and autonomy."
+        },
+        {
+          "category": "PV Mounting",
+          "product": "Roof rails / mounting structure",
+          "quantity": 1,
+          "unit": "lot",
+          "notes": "Quantity depends on roof type, spans and wind-load design."
+        },
+        {
+          "category": "PV Protection",
+          "product": "DC isolator, string fuses if required, DC SPD and enclosure",
+          "quantity": 1,
+          "unit": "lot",
+          "notes": "Final configuration depends on string design and inverter requirements."
+        },
+        {
+          "category": "AC Protection",
+          "product": "AC breaker, AC SPD and distribution accessories",
+          "quantity": 1,
+          "unit": "lot",
+          "notes": "Coordinate ratings with inverter, service and installation design."
+        },
+        {
+          "category": "Cabling",
+          "product": "PV DC cable, AC cable, battery cable and connectors",
+          "quantity": 1,
+          "unit": "lot",
+          "notes": "Determine conductor sizes and lengths from actual route and calculations."
+        },
+        {
+          "category": "Grounding",
+          "product": "Grounding conductors, lugs and bonding accessories",
+          "quantity": 1,
+          "unit": "lot",
+          "notes": "Design and verify grounding/bonding arrangement on site."
+        }
+      ],
+      "source": "LiRod SolarPro reference template",
+      "url": "https://jron23.github.io/lirod-solarpower-pro/",
+      "priceRange": "Not published – obtain current supplier quotations",
+      "priceDate": "Not stated",
+      "scope": "Preliminary BOM template only. No final string design, cable/protection ratings, structural assessment or price is implied. Engineer/qualified installer must verify all site-specific details before use."
+    },
+    {
+      "id": "PH-5KW-HYBRID-001",
+      "name": "5kW Hybrid Solar System – Reference Build",
+      "size": 5,
+      "array": "Approx. 5.5 kWp; example 10 x 550W modules",
+      "type": "Hybrid; battery-ready architecture",
+      "items": [
+        {
+          "category": "PV Module",
+          "product": "550W N-type solar panel",
+          "quantity": 10,
+          "unit": "pcs",
+          "notes": "Confirm exact module model and electrical datasheet."
+        },
+        {
+          "category": "Inverter",
+          "product": "5kW hybrid inverter",
+          "quantity": 1,
+          "unit": "unit",
+          "notes": "Confirm phase, MPPT count/range, max PV input and battery interface."
+        },
+        {
+          "category": "Battery",
+          "product": "Compatible LiFePO4 battery bank",
+          "quantity": 1,
+          "unit": "set",
+          "notes": "Size from essential loads, surge demand and desired backup hours."
+        },
+        {
+          "category": "PV Mounting",
+          "product": "Roof rails / mounting structure",
+          "quantity": 1,
+          "unit": "lot",
+          "notes": "Quantity depends on roof type, spans and wind-load design."
+        },
+        {
+          "category": "PV Protection",
+          "product": "DC isolator, string fuses if required, DC SPD and enclosure",
+          "quantity": 1,
+          "unit": "lot",
+          "notes": "Final configuration depends on string design and inverter requirements."
+        },
+        {
+          "category": "AC Protection",
+          "product": "AC breaker, AC SPD and distribution accessories",
+          "quantity": 1,
+          "unit": "lot",
+          "notes": "Coordinate ratings with inverter and service design."
+        },
+        {
+          "category": "Cabling",
+          "product": "PV DC cable, AC cable, battery cable and connectors",
+          "quantity": 1,
+          "unit": "lot",
+          "notes": "Determine sizes and lengths from actual route and calculations."
+        },
+        {
+          "category": "Grounding",
+          "product": "Grounding conductors, lugs and bonding accessories",
+          "quantity": 1,
+          "unit": "lot",
+          "notes": "Design and verify grounding/bonding arrangement on site."
+        }
+      ],
+      "source": "LiRod SolarPro reference template",
+      "url": "https://jron23.github.io/lirod-solarpower-pro/",
+      "priceRange": "Not published – obtain current supplier quotations",
+      "priceDate": "Not stated",
+      "scope": "Preliminary BOM template only. No final string design, cable/protection ratings, structural assessment or price is implied. Engineer/qualified installer must verify all site-specific details before use."
+    },
+    {
+      "id": "PH-6KW-HYBRID-001",
+      "name": "6kW Hybrid Solar System – Reference Build",
+      "size": 6,
+      "array": "Approx. 6.2 kWp; example 10 x 620W modules",
+      "type": "Hybrid; battery-ready architecture",
+      "items": [
+        {
+          "category": "PV Module",
+          "product": "620W N-type solar panel",
+          "quantity": 10,
+          "unit": "pcs",
+          "notes": "Example module wattage only; verify exact model and string limits."
+        },
+        {
+          "category": "Inverter",
+          "product": "6kW hybrid inverter",
+          "quantity": 1,
+          "unit": "unit",
+          "notes": "Possible design reference: Solis S6-EH1P6K-L-PLUS; confirm regional variant and current datasheet."
+        },
+        {
+          "category": "Battery",
+          "product": "51.2V LiFePO4 battery bank, capacity selected for load",
+          "quantity": 1,
+          "unit": "set",
+          "notes": "Check inverter battery voltage/current limits, BMS protocol and cable requirements. A 300Ah option is not automatically suitable."
+        },
+        {
+          "category": "PV Mounting",
+          "product": "Roof rails / mounting structure",
+          "quantity": 1,
+          "unit": "lot",
+          "notes": "Quantity depends on roof type, spans and wind-load design."
+        },
+        {
+          "category": "PV Protection",
+          "product": "DC isolator, string fuses if required, DC SPD and enclosure",
+          "quantity": 1,
+          "unit": "lot",
+          "notes": "Finalize from actual string configuration and inverter manual."
+        },
+        {
+          "category": "AC Protection",
+          "product": "AC breaker, AC SPD and distribution accessories",
+          "quantity": 1,
+          "unit": "lot",
+          "notes": "Coordinate ratings with inverter and service design."
+        },
+        {
+          "category": "Battery Protection",
+          "product": "Battery fuse/breaker, disconnect and suitable enclosure/accessories",
+          "quantity": 1,
+          "unit": "lot",
+          "notes": "Select from battery and inverter manufacturer requirements."
+        },
+        {
+          "category": "Cabling",
+          "product": "PV DC cable, AC cable, battery cable and connectors",
+          "quantity": 1,
+          "unit": "lot",
+          "notes": "Determine sizes and lengths from actual route and calculations."
+        },
+        {
+          "category": "Grounding",
+          "product": "Grounding conductors, lugs and bonding accessories",
+          "quantity": 1,
+          "unit": "lot",
+          "notes": "Design and verify grounding/bonding arrangement on site."
+        }
+      ],
+      "source": "LiRod SolarPro reference template",
+      "url": "https://jron23.github.io/lirod-solarpower-pro/",
+      "priceRange": "Not published – obtain current supplier quotations",
+      "priceDate": "Not stated",
+      "scope": "Preliminary BOM template only. No final string design, cable/protection ratings, structural assessment or price is implied. Engineer/qualified installer must verify all site-specific details before use."
+    },
+    {
+      "id": "PH-8KW-HYBRID-001",
+      "name": "8kW Hybrid Solar System – Reference Build",
+      "size": 8,
+      "array": "Approx. 8.0–9.3 kWp; module count and wattage selected after inverter review",
+      "type": "Hybrid; phase and battery architecture to be confirmed",
+      "items": [
+        {
+          "category": "PV Module",
+          "product": "High-wattage N-type solar panel",
+          "quantity": 1,
+          "unit": "lot",
+          "notes": "Set quantity and module wattage after inverter MPPT/string calculations."
+        },
+        {
+          "category": "Inverter",
+          "product": "8kW hybrid inverter",
+          "quantity": 1,
+          "unit": "unit",
+          "notes": "Confirm single/three-phase service, grid code, MPPT and battery architecture."
+        },
+        {
+          "category": "Battery",
+          "product": "Compatible LiFePO4 battery bank",
+          "quantity": 1,
+          "unit": "set",
+          "notes": "Confirm DC bus voltage, parallel limits, BMS and backup load requirements."
+        },
+        {
+          "category": "PV Mounting",
+          "product": "Roof rails / mounting structure",
+          "quantity": 1,
+          "unit": "lot",
+          "notes": "Quantity depends on roof type, spans and wind-load design."
+        },
+        {
+          "category": "PV Protection",
+          "product": "DC isolators, string fuses if required, DC SPD and enclosures",
+          "quantity": 1,
+          "unit": "lot",
+          "notes": "Finalize from string design and manufacturer instructions."
+        },
+        {
+          "category": "AC Protection",
+          "product": "AC breakers, AC SPD and distribution accessories",
+          "quantity": 1,
+          "unit": "lot",
+          "notes": "Coordinate ratings with inverter and service design."
+        },
+        {
+          "category": "Battery Protection",
+          "product": "Battery disconnect and overcurrent protection",
+          "quantity": 1,
+          "unit": "lot",
+          "notes": "Select to match battery/inverter specifications."
+        },
+        {
+          "category": "Cabling",
+          "product": "PV DC, AC and battery conductors/connectors",
+          "quantity": 1,
+          "unit": "lot",
+          "notes": "Determine sizes and lengths from actual route and calculations."
+        },
+        {
+          "category": "Grounding",
+          "product": "Grounding conductors, lugs and bonding accessories",
+          "quantity": 1,
+          "unit": "lot",
+          "notes": "Design and verify grounding/bonding arrangement on site."
+        }
+      ],
+      "source": "LiRod SolarPro reference template",
+      "url": "https://jron23.github.io/lirod-solarpower-pro/",
+      "priceRange": "Not published – obtain current supplier quotations",
+      "priceDate": "Not stated",
+      "scope": "Preliminary BOM template only. No final string design, cable/protection ratings, structural assessment or price is implied. Engineer/qualified installer must verify all site-specific details before use."
+    },
+    {
+      "id": "PH-10KW-HYBRID-001",
+      "name": "10kW Hybrid Solar System – Reference Build",
+      "size": 10,
+      "array": "Approx. 10.0–12.4 kWp; module count and wattage selected after inverter review",
+      "type": "Hybrid; phase and battery architecture to be confirmed",
+      "items": [
+        {
+          "category": "PV Module",
+          "product": "High-wattage N-type solar panel",
+          "quantity": 1,
+          "unit": "lot",
+          "notes": "Set quantity and module wattage after inverter MPPT/string calculations."
+        },
+        {
+          "category": "Inverter",
+          "product": "10kW hybrid inverter",
+          "quantity": 1,
+          "unit": "unit",
+          "notes": "Confirm single/three-phase service, grid code, MPPT and battery architecture."
+        },
+        {
+          "category": "Battery",
+          "product": "Compatible LiFePO4 battery bank",
+          "quantity": 1,
+          "unit": "set",
+          "notes": "Confirm DC bus voltage, parallel limits, BMS and backup load requirements."
+        },
+        {
+          "category": "PV Mounting",
+          "product": "Roof rails / mounting structure",
+          "quantity": 1,
+          "unit": "lot",
+          "notes": "Quantity depends on roof type, spans and wind-load design."
+        },
+        {
+          "category": "PV Protection",
+          "product": "DC isolators, string fuses if required, DC SPD and enclosures",
+          "quantity": 1,
+          "unit": "lot",
+          "notes": "Finalize from string design and manufacturer instructions."
+        },
+        {
+          "category": "AC Protection",
+          "product": "AC breakers, AC SPD and distribution accessories",
+          "quantity": 1,
+          "unit": "lot",
+          "notes": "Coordinate ratings with inverter and service design."
+        },
+        {
+          "category": "Battery Protection",
+          "product": "Battery disconnect and overcurrent protection",
+          "quantity": 1,
+          "unit": "lot",
+          "notes": "Select to match battery/inverter specifications."
+        },
+        {
+          "category": "Cabling",
+          "product": "PV DC, AC and battery conductors/connectors",
+          "quantity": 1,
+          "unit": "lot",
+          "notes": "Determine sizes and lengths from actual route and calculations."
+        },
+        {
+          "category": "Grounding",
+          "product": "Grounding conductors, lugs and bonding accessories",
+          "quantity": 1,
+          "unit": "lot",
+          "notes": "Design and verify grounding/bonding arrangement on site."
+        }
+      ],
+      "source": "LiRod SolarPro reference template",
+      "url": "https://jron23.github.io/lirod-solarpower-pro/",
+      "priceRange": "Not published – obtain current supplier quotations",
+      "priceDate": "Not stated",
+      "scope": "Preliminary BOM template only. No final string design, cable/protection ratings, structural assessment or price is implied. Engineer/qualified installer must verify all site-specific details before use."
+    }
+  ]
+}
