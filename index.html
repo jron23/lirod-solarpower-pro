@@ -76,7 +76,7 @@ h1{font-size:22px;margin:0 0 8px}.sub{color:var(--muted);font-size:13px;margin-b
  <div class="card"><h3>Backup history (this device)</h3><p class="note">Shows the latest 20 backup/export events recorded on this browser. History does not contain backup contents and may be lost if browser data is cleared.</p><div id="backupHistoryList" class="note">No backup history recorded.</div><button class="secondary" onclick="renderBackupHistory()">Refresh history</button></div>
  <div class="card"><h3>Backup health & reminders</h3><p class="note">An in-app reminder based on the most recent recorded backup export. It does not run in the background or send push notifications.</p><div id="backupHealthPanel" class="result">Checking backup status…</div><label>Backup reminder interval</label><select id="backupReminderDays"><option value="7">Every 7 days</option><option value="14">Every 14 days</option><option value="30">Every 30 days</option></select><div class="actions"><button class="secondary" onclick="saveBackupReminderSettings()">Save reminder interval</button><button class="secondary" onclick="renderBackupHealth()">Check backup health</button></div><p class="note">Reminder status is calculated from locally recorded export events. It cannot confirm that the downloaded file still exists, opens correctly, or is stored safely. Download and test important backups separately.</p></div>
  <div class="card"><h3>Legacy JSON backup restore</h3><p class="note">Restore an unencrypted LiRod SolarPro JSON backup. This replaces current local business records. Export a fresh backup first.</p><label>Select backup JSON file</label><input id="backupRestoreFile" type="file" accept=".json,application/json"><div class="actions"><button class="secondary" onclick="restoreDataFile()">Validate & restore backup</button></div><div id="backupRestoreStatus" class="note" aria-live="polite"></div></div>
- <div class="card"><h3>Application information</h3><p class="note">Build 0.11.74 QA Patch 1 · Phase 5 QA candidate · Offline-first foundation. Static and targeted feature checks have been performed; full device/browser compatibility testing and formal engineering validation remain pending.</p></div>
+ <div class="card"><h3>Application information</h3><p class="note">Build 0.11.75 · Site Survey module added · Offline-first foundation · Offline-first foundation. Static and targeted feature checks have been performed; full device/browser compatibility testing and formal engineering validation remain pending.</p></div>
 </section>
 </main>
 <nav>
@@ -315,6 +315,7 @@ function writePrintableDocument(w,html,filename,saveRecord=true,metadata={}){
 <script>
 const modules=[
 ["solar","☀","Solar Production Calculator","Estimate PV energy output."],
+["sitesurvey","📋","Site Survey","Capture customer site conditions, roof measurements, shading, electrical details and survey findings."],
 ["pv","▥","PV System Sizing","Panel quantity and array capacity."],
 ["loadprofile","⚡","Appliance & Load Profile Builder","Build customer appliance loads and size PV from electricity bills."],
 ["battery","▣","Battery Sizing","Battery energy and backup estimate."],
@@ -377,12 +378,12 @@ const modules=[
 ["reminders","🔔","Reminders & Quote Expiration","Review overdue customer follow-ups and quotations nearing or past expiry."]
 ];
 const $=id=>document.getElementById(id);
-const emptyData=()=>({projects:[],customers:[],quotes:[],payments:[],expenses:[],supplierBills:[],supplierPayments:[],payrollEntries:[],attendanceRecords:[],invoices:[],equipment:[],suppliers:[],employees:[],engineeringDesigns:[],inventory:[],stockTransactions:[],purchaseOrders:[],workOrders:[],installationLogs:[],commissioningRecords:[],monitoringReadings:[],warranties:[],maintenanceTasks:[],serviceRequests:[],handovers:[],assets:[],settings:{business:"LiRod Solar Power",markup:20,currency:"PHP"}});
+const emptyData=()=>({projects:[],customers:[],siteSurveys:[],quotes:[],payments:[],expenses:[],supplierBills:[],supplierPayments:[],payrollEntries:[],attendanceRecords:[],invoices:[],equipment:[],suppliers:[],employees:[],engineeringDesigns:[],inventory:[],stockTransactions:[],purchaseOrders:[],workOrders:[],installationLogs:[],commissioningRecords:[],monitoringReadings:[],warranties:[],maintenanceTasks:[],serviceRequests:[],handovers:[],assets:[],settings:{business:"LiRod Solar Power",markup:20,currency:"PHP"}});
 let data=emptyData();
-const STORE_NAMES=["projects","customers","quotes","payments","expenses","supplierBills","supplierPayments","payrollEntries","attendanceRecords","invoices","equipment","suppliers","employees","engineeringDesigns","inventory","stockTransactions","purchaseOrders","workOrders","installationLogs","commissioningRecords","monitoringReadings","warranties","maintenanceTasks","serviceRequests","handovers","assets","settings"];
+const STORE_NAMES=["projects","customers","siteSurveys","quotes","payments","expenses","supplierBills","supplierPayments","payrollEntries","attendanceRecords","invoices","equipment","suppliers","employees","engineeringDesigns","inventory","stockTransactions","purchaseOrders","workOrders","installationLogs","commissioningRecords","monitoringReadings","warranties","maintenanceTasks","serviceRequests","handovers","assets","settings"];
 let dbHandle=null;
-function openDatabase(){return new Promise((resolve,reject)=>{if(!("indexedDB" in window)){resolve(null);return}let req=indexedDB.open("LiRodSolarProDB",14);req.onupgradeneeded=()=>{let db=req.result;STORE_NAMES.forEach(name=>{if(!db.objectStoreNames.contains(name))db.createObjectStore(name,{keyPath:name==="settings"?"key":"id"})});if(!db.objectStoreNames.contains("supplierDocFiles"))db.createObjectStore("supplierDocFiles",{keyPath:"id"})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
-function withIds(){["projects","customers","quotes","payments","expenses","supplierBills","supplierPayments","payrollEntries","attendanceRecords","invoices","equipment","suppliers","employees","engineeringDesigns","inventory","stockTransactions","purchaseOrders","workOrders","installationLogs","commissioningRecords","monitoringReadings","warranties","maintenanceTasks","serviceRequests","assets"].forEach(k=>{data[k]=(data[k]||[]).map(x=>({...x,id:x.id||makeId(),createdAt:x.createdAt||x.date||new Date().toISOString(),updatedAt:x.updatedAt||new Date().toISOString()}))});data.settings={...emptyData().settings,...(data.settings||{})};}
+function openDatabase(){return new Promise((resolve,reject)=>{if(!("indexedDB" in window)){resolve(null);return}let req=indexedDB.open("LiRodSolarProDB",15);req.onupgradeneeded=()=>{let db=req.result;STORE_NAMES.forEach(name=>{if(!db.objectStoreNames.contains(name))db.createObjectStore(name,{keyPath:name==="settings"?"key":"id"})});if(!db.objectStoreNames.contains("supplierDocFiles"))db.createObjectStore("supplierDocFiles",{keyPath:"id"})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+function withIds(){["projects","customers","siteSurveys","quotes","payments","expenses","supplierBills","supplierPayments","payrollEntries","attendanceRecords","invoices","equipment","suppliers","employees","engineeringDesigns","inventory","stockTransactions","purchaseOrders","workOrders","installationLogs","commissioningRecords","monitoringReadings","warranties","maintenanceTasks","serviceRequests","assets"].forEach(k=>{data[k]=(data[k]||[]).map(x=>({...x,id:x.id||makeId(),createdAt:x.createdAt||x.date||new Date().toISOString(),updatedAt:x.updatedAt||new Date().toISOString()}))});data.settings={...emptyData().settings,...(data.settings||{})};}
 function makeId(){return "lr-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8)}
 function persist(){withIds();try{localStorage.setItem("lirodData",JSON.stringify(data))}catch(e){console.warn("Local backup unavailable",e)}if(dbHandle){try{let tx=dbHandle.transaction(STORE_NAMES,"readwrite");STORE_NAMES.forEach(k=>{let store=tx.objectStore(k);store.clear();if(k==="settings")store.put({...data.settings,key:"main"});else data[k].forEach(item=>store.put(item))})}catch(e){console.error("IndexedDB save failed",e)}}updateStats()}
 async function initializeData(){
@@ -594,8 +595,64 @@ function printNetMeteringReport(id){
  const w=window.open("","_blank");if(!w)return alert("Allow pop-ups to print the net-metering report.");
  writePrintableDocument(w,doc,`Net-Metering-${p.projectName}.html`,true,{category:"Net Metering",sourceType:"project",sourceId:p.projectId,customerId:p.customerId,projectId:p.projectId,customerName:p.customerName,projectName:p.projectName});
 }
+
+function renderSiteSurveyModule(){
+ const projects=data.projects||[],customers=data.customers||[];
+ const pOpts=projects.map(p=>`<option value="${esc(p.id)}">${esc(p.name||"Project")} · ${esc(p.address||"")}</option>`).join("");
+ const cOpts=customers.map(c=>`<option value="${esc(c.id)}">${esc(c.name||"Customer")}</option>`).join("");
+ return `<div class="card"><h3>New site survey</h3><p class="note">Record preliminary field observations. Structural adequacy, electrical compliance and final system design must be verified by qualified personnel using applicable standards and equipment datasheets.</p>
+ <div class="grid2">
+ <label>Linked project<select id="ssProject"><option value="">Not linked</option>${pOpts}</select></label>
+ <label>Customer<select id="ssCustomer"><option value="">Select customer</option>${cOpts}</select></label>
+ <label>Survey date<input id="ssDate" type="date" value="${new Date().toISOString().slice(0,10)}"></label>
+ <label>Surveyor / technician<input id="ssSurveyor" placeholder="Name of assigned surveyor"></label>
+ <label>Site address<textarea id="ssAddress" placeholder="Complete installation address"></textarea></label>
+ <label>Customer contact<input id="ssContact" placeholder="Phone / email / contact person"></label>
+ <label>Building type<select id="ssBuilding"><option>Residential</option><option>Commercial</option><option>Industrial</option><option>Agricultural</option><option>Other</option></select></label>
+ <label>Roof type<select id="ssRoof"><option>Long-span metal</option><option>Tile</option><option>Concrete / flat roof</option><option>Asbestos / fiber cement - specialist review required</option><option>Other / unknown</option></select></label>
+ <label>Roof condition<select id="ssRoofCondition"><option>Good - visual observation only</option><option>Fair - further review required</option><option>Poor / damaged - stop and refer</option><option>Not accessible / not assessed</option></select></label>
+ <label>Roof pitch / slope<input id="ssPitch" placeholder="Degrees or description"></label>
+ <label>Roof orientation / azimuth<input id="ssOrientation" placeholder="e.g. South-facing / 180°"></label>
+ <label>Usable roof area (m²)<input id="ssArea" type="number" min="0" step=".1"></label>
+ <label>Shading observation<select id="ssShade"><option>None observed at survey time</option><option>Partial shading</option><option>Significant shading</option><option>Not assessed</option></select></label>
+ <label>Obstructions / shading notes<textarea id="ssShadeNotes" placeholder="Trees, nearby buildings, vents, antennas, shadows by time"></textarea></label>
+ <label>Electrical service<select id="ssService"><option>Single-phase</option><option>Three-phase</option><option>Unknown / verify</option></select></label>
+ <label>Utility / electric cooperative<input id="ssUtility" placeholder="Utility provider"></label>
+ <label>Main breaker rating (A)<input id="ssBreaker" type="number" min="0" step="1"></label>
+ <label>Existing electrical condition<select id="ssElectrical"><option>Appears serviceable - further testing required</option><option>Needs electrician review</option><option>Unsafe / stop work and escalate</option><option>Not assessed</option></select></label>
+ <label>Proposed inverter / battery location<textarea id="ssEquipmentLocation" placeholder="Ventilation, clearance, weather protection, access"></textarea></label>
+ <label>Cable route / distance<textarea id="ssCableRoute" placeholder="Approximate route and measured distance"></textarea></label>
+ <label>Grounding / bonding observations<textarea id="ssGrounding" placeholder="Existing grounding electrode, bonding and observations"></textarea></label>
+ <label>Access & safety<textarea id="ssSafety" placeholder="Roof access, fall hazards, ladder setup, work-at-height controls"></textarea></label>
+ <label>Customer load / bill notes<textarea id="ssLoad" placeholder="Electricity bill, monthly kWh, critical loads and backup expectations"></textarea></label>
+ <label>Measurements & equipment notes<textarea id="ssMeasurements" placeholder="Dimensions, photos reference, meter readings and instruments used"></textarea></label>
+ <label>Findings / recommendations<textarea id="ssFindings" placeholder="Issues, required follow-up, design constraints"></textarea></label>
+ <label>Survey status<select id="ssStatus"><option>Draft</option><option>Completed - pending engineering review</option><option>Follow-up required</option><option>Site not suitable - review required</option></select></label>
+ </div><div class="actions"><button onclick="saveSiteSurvey()">Save site survey</button><button class="secondary" onclick="printSiteSurveyDraft()">Print blank / current survey</button></div><p id="ssStatusMsg" class="note" aria-live="polite"></p></div>
+ <div class="card"><h3>Saved site surveys</h3><div id="siteSurveyList" class="note"></div></div>`;
+}
+function saveSiteSurvey(){
+ const val=id=>$(id)?.value?.trim()||"";
+ const rec={id:makeId(),projectId:val("ssProject"),customerId:val("ssCustomer"),date:val("ssDate"),surveyor:val("ssSurveyor"),address:val("ssAddress"),contact:val("ssContact"),building:val("ssBuilding"),roof:val("ssRoof"),roofCondition:val("ssRoofCondition"),pitch:val("ssPitch"),orientation:val("ssOrientation"),area:val("ssArea"),shade:val("ssShade"),shadeNotes:val("ssShadeNotes"),service:val("ssService"),utility:val("ssUtility"),breaker:val("ssBreaker"),electrical:val("ssElectrical"),equipmentLocation:val("ssEquipmentLocation"),cableRoute:val("ssCableRoute"),grounding:val("ssGrounding"),safety:val("ssSafety"),load:val("ssLoad"),measurements:val("ssMeasurements"),findings:val("ssFindings"),status:val("ssStatus"),createdAt:new Date().toISOString()};
+ if(!rec.address){alert("Enter the site address before saving.");return;}
+ data.siteSurveys=data.siteSurveys||[];data.siteSurveys.unshift(rec);persist();renderSiteSurveyList();
+ const msg=$("ssStatusMsg");if(msg)msg.textContent="Site survey saved locally on this device.";
+}
+function renderSiteSurveyList(){
+ const el=$("siteSurveyList");if(!el)return;
+ const rows=data.siteSurveys||[];
+ el.innerHTML=rows.length?rows.map(x=>{const p=(data.projects||[]).find(y=>y.id===x.projectId),c=(data.customers||[]).find(y=>y.id===x.customerId);return `<div class="row"><div><b>${esc(x.address||"Site survey")}</b><br><span class="note">${esc(x.date||"No date")} · ${esc(c?.name||"No customer")} · ${esc(p?.name||"Unlinked project")}<br>${esc(x.status||"Draft")} · ${esc(x.roof||"Roof not recorded")}</span></div><button class="secondary" onclick="printSavedSiteSurvey('${esc(x.id)}')">Print</button></div>`}).join(""):"No site surveys saved yet.";
+}
+function printSiteSurveyDraft(){window.print();}
+function printSavedSiteSurvey(id){
+ const x=(data.siteSurveys||[]).find(y=>y.id===id);if(!x)return;
+ const fields=[["Survey date",x.date],["Surveyor",x.surveyor],["Customer contact",x.contact],["Address",x.address],["Building",x.building],["Roof type",x.roof],["Roof condition",x.roofCondition],["Pitch",x.pitch],["Orientation",x.orientation],["Usable area (m²)",x.area],["Shading",x.shade],["Shading notes",x.shadeNotes],["Electrical service",x.service],["Utility",x.utility],["Main breaker (A)",x.breaker],["Electrical condition",x.electrical],["Equipment location",x.equipmentLocation],["Cable route",x.cableRoute],["Grounding",x.grounding],["Access & safety",x.safety],["Load / bill notes",x.load],["Measurements",x.measurements],["Findings",x.findings],["Status",x.status]];
+ const w=window.open("","_blank");if(!w){alert("Allow pop-ups to print this survey.");return;}
+ w.document.write(`<html><head><title>Site Survey - LiRod SolarPro</title><style>body{font:14px Arial;padding:24px;color:#17231d}h1{color:#102d25}table{width:100%;border-collapse:collapse}td{border:1px solid #ccc;padding:8px;vertical-align:top}td:first-child{width:30%;font-weight:bold;background:#f2f5f2}.note{margin-top:18px;font-size:12px}</style></head><body><h1>LiRod Solar Power — Site Survey</h1><table>${fields.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v||"—").replace(/\n/g,"<br>")}</td></tr>`).join("")}</table><p class="note">Preliminary site observations only. Structural adequacy, electrical compliance and final engineering design require qualified review.</p><script>window.onload=()=>setTimeout(()=>window.print(),250)<\/script></body></html>`);w.document.close();
+}
 function openModule(id){
  showTab("moduleView");let m=modules.find(x=>x[0]===id);$("moduleTitle").textContent=m[2];$("moduleDesc").textContent=m[3];let b="";
+ if(id==="sitesurvey"){b=renderSiteSurveyModule();}
  if(id==="netmetering")b=renderNetMeteringModule();
  if(id==="installguide")b=renderInstallerGuide();
  if(id==="documents")b=`<div class="card"><h3>LiRod SolarPro Document Center</h3><p class="note">Central index for generated business snapshots and uploaded attachments. Documents remain stored locally on this device. Customer and project files are stored as device-local attachments and can be included in encrypted backups.</p><div class="card"><h4>Upload customer / project document</h4><div class="grid2"><label>Link to<select id="gdocLinkType" onchange="renderGeneralDocumentLinkOptions()"><option value="project">Project</option><option value="customer">Customer</option><option value="general">General / Unlinked</option></select></label><label>Linked record<select id="gdocLinkId"><option value="">Select record</option></select></label><label>Document title<input id="gdocTitle" placeholder="e.g. Site survey photos"></label><label>Category<select id="gdocCategory"><option>Site Survey</option><option>Customer Contract</option><option>Permit</option><option>Installation Photo</option><option>Progress Photo</option><option>Commissioning Report</option><option>Handover Document</option><option>Electrical Drawing</option><option>Warranty</option><option>General</option></select></label><label>Document date<input id="gdocDate" type="date"></label><label>Notes<input id="gdocNotes" placeholder="Optional notes"></label><label>Attach file (PDF/JPG/PNG/WEBP, max 10 MB)<input id="gdocFile" type="file" accept="application/pdf,image/jpeg,image/png,image/webp"></label></div><div class="actions"><button onclick="saveGeneralDocument()">Save document attachment</button></div><p class="note">Files are stored in this browser on this device. Keep an encrypted backup and separately retain critical originals.</p></div><p id="documentManagerCount" class="note"></p><label>Search all documents</label><input id="documentSearch" placeholder="Search title, filename, customer, project, supplier, type or number" oninput="renderDocumentManager()"><div class="grid2"><label>Folder<select id="documentFolderFilter" onchange="renderDocumentManager()"><option value="">All folders</option><option value="customer">Customers</option><option value="project">Projects</option><option value="supplier">Suppliers</option><option value="installation">Installation</option><option value="unlinked">Unlinked / General</option></select></label><label>Category<select id="documentTypeFilter" onchange="renderDocumentManager()"><option value="">All categories</option><option>Quotation</option><option>Invoice</option><option>Receipt</option><option>Engineering</option><option>Compatibility</option><option>Profitability</option><option>Installation</option><option>General</option></select></label><label>Status<select id="documentStatusFilter" onchange="renderDocumentManager()"><option value="">All statuses</option><option>Draft</option><option>Issued</option><option>Final</option><option>Archived</option><option>Void</option><option>Not reviewed</option><option>Pending verification</option><option>Verified</option></select></label></div><div class="actions"><button class="secondary" onclick="clearSavedDocuments()">Delete all generated snapshots</button><button class="secondary" onclick="openModule('suppliers')">Open supplier documents</button></div><div id="documentManagerList"></div></div>`;
@@ -1470,6 +1527,7 @@ Enter values from approved design and datasheets"></textarea></label>
 <h4>Training &amp; certification status</h4><div id="pdTrainingRows" class="table-wrap"></div>
 <p class="note">Stored locally in <code>data.settings.employeeDevelopmentRecords</code>. Certification status is based on entered expiry dates and device date; it is not live validation with the issuer. No automatic reminders or external credential verification are provided.</p></div>`;
  $("moduleBody").innerHTML=b;
+ if(id==="sitesurvey")renderSiteSurveyList();
  if(id==="cybersecurity")renderCybersecurityRiskControls();
  if(id==="continuity")renderBusinessContinuityWorkspace();
  if(id==="itassets")renderITAssetLicenseLifecycle();
